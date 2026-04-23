@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR TABLE — Fine Dining Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@100;200;300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#030303;--gold:#D4AF37;--gold-lt:#e8cc6a;--gold-dim:rgba(212,175,55,0.25);
+  --white:#F5F0E8;--white-dim:rgba(245,240,232,0.55);--gray:#666;
+  --serif:'Playfair Display',Georgia,serif;
+  --display:'Cormorant Garamond',serif;
+  --sans:'Raleway',sans-serif;
+}
+html{scroll-behavior:smooth;cursor:none;}
+body{background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;}
+a{cursor:none;}
+
+/* ── CURSOR ── */
+.cursor{width:7px;height:7px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .25s,opacity .3s;}
+.cursor-ring{width:30px;height:30px;border:1px solid var(--gold-dim);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:border-color .3s,transform .4s;}
+.cursor-hover .cursor{transform:translate(-50%,-50%) scale(2.8);opacity:.6;}
+.cursor-hover .cursor-ring{transform:translate(-50%,-50%) scale(1.4);border-color:rgba(212,175,55,.5);}
+
+/* ── GRAIN ── */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.rl{opacity:0;transform:translateX(-50px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);}
+.rl.in{opacity:1;transform:translateX(0);}
+.rr{opacity:0;transform:translateX(50px);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);}
+.rr.in{opacity:1;transform:translateX(0);}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:2.2rem 5vw;display:flex;align-items:center;justify-content:space-between;transition:background .5s,padding .4s,backdrop-filter .5s;}
+nav.scrolled{background:rgba(3,3,3,.88);backdrop-filter:blur(24px);padding:1.3rem 5vw;}
+.nav-logo{font-family:var(--serif);font-size:1rem;letter-spacing:.45em;font-weight:400;color:var(--white);text-transform:uppercase;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:3rem;list-style:none;}
+.nav-links a{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(245,240,232,.45);text-decoration:none;transition:color .3s;font-weight:300;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);padding:.65rem 1.5rem;text-decoration:none;transition:all .4s;font-weight:300;}
+.nav-cta:hover{background:var(--gold);color:var(--black);}
+
+/* ── REUSABLE ── */
+.sec-label{font-size:.54rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);font-weight:300;font-family:var(--sans);display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--gold);display:inline-block;flex-shrink:0;}
+
+/* ── §1 HERO ── */
+.hero{height:100vh;min-height:680px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.06);transition:transform 10s ease;}
+.hero-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(108deg,rgba(3,3,3,.94) 0%,rgba(3,3,3,.65) 42%,rgba(3,3,3,.18) 72%,rgba(3,3,3,.52) 100%);}
+.hero-content{position:absolute;bottom:9vh;left:8vw;z-index:2;max-width:660px;}
+.hero-eyebrow{font-size:.56rem;letter-spacing:.48em;text-transform:uppercase;color:var(--gold);font-weight:300;margin-bottom:2rem;}
+.hero-title{font-family:var(--serif);font-size:clamp(4.2rem,8.5vw,10rem);font-weight:900;line-height:.86;letter-spacing:-.025em;color:var(--white);}
+.hero-title em{font-style:italic;color:var(--gold);display:block;}
+.hero-divrow{display:flex;align-items:center;gap:1.8rem;margin-top:2.4rem;}
+.hero-divrow .hline{width:55px;height:1px;background:var(--gold);flex-shrink:0;}
+.hero-sub{font-size:.7rem;letter-spacing:.18em;color:var(--white-dim);font-weight:200;line-height:1.9;text-transform:uppercase;}
+.hero-actions{display:flex;align-items:center;gap:2.5rem;margin-top:3.5rem;}
+.hero-btn{font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:1rem 2.6rem;text-decoration:none;font-weight:400;transition:all .5s cubic-bezier(.16,1,.3,1);}
+.hero-btn:hover{background:var(--gold-lt);letter-spacing:.52em;}
+.hero-scroll{font-size:.5rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(245,240,232,.3);font-weight:300;}
+.hero-aside{position:absolute;right:8vw;bottom:9vh;z-index:2;text-align:right;}
+.hero-aside p{font-family:var(--display);font-style:italic;font-size:1rem;color:rgba(212,175,55,.55);line-height:2;letter-spacing:.05em;}
+.hero-rotated{position:absolute;right:5vw;top:50%;transform:translateY(-50%) rotate(90deg);z-index:2;font-size:.48rem;letter-spacing:.55em;text-transform:uppercase;color:rgba(255,255,255,.14);font-weight:200;white-space:nowrap;}
+.hero-badge{position:absolute;bottom:9vh;left:50%;transform:translateX(-50%);z-index:2;width:52px;height:52px;border:1px solid rgba(212,175,55,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;}
+.hero-badge span{font-size:.38rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(212,175,55,.4);font-weight:300;line-height:1;}
+
+/* ── §2 BRAND STORY ── */
+.brand-story{display:grid;grid-template-columns:38% 62%;min-height:80vh;overflow:hidden;position:relative;}
+.bs-left{padding:14vh 4vw 14vh 8vw;display:flex;flex-direction:column;justify-content:center;position:relative;}
+.bs-left::after{content:'01';position:absolute;bottom:-3rem;left:7vw;font-family:var(--serif);font-size:14rem;font-weight:900;color:rgba(212,175,55,.03);line-height:1;pointer-events:none;}
+.bs-heading{font-family:var(--serif);font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:700;line-height:1.08;color:var(--white);margin-bottom:2.5rem;}
+.bs-heading em{font-style:italic;color:var(--gold);}
+.bs-body{font-size:.78rem;line-height:2.15;color:rgba(245,240,232,.48);font-weight:300;letter-spacing:.02em;}
+.bs-body p+p{margin-top:1.4rem;}
+.bs-right{position:relative;overflow:hidden;}
+.bs-right img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.04);transition:transform .8s ease;}
+.bs-right:hover img{transform:scale(1.09);}
+.bs-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--black) 0%,transparent 28%);z-index:1;pointer-events:none;}
+.bs-caption{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:2;text-align:right;}
+.bs-caption p{font-family:var(--display);font-style:italic;font-size:.9rem;color:rgba(212,175,55,.5);line-height:2.1;letter-spacing:.06em;}
+
+/* ── §3 QUOTE ── */
+.quote-sec{padding:18vh 8vw;text-align:center;position:relative;overflow:hidden;}
+.quote-sec::before{content:'\201C';position:absolute;top:-6rem;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:32rem;color:rgba(212,175,55,.025);line-height:1;pointer-events:none;}
+.qlabel{font-size:.52rem;letter-spacing:.52em;text-transform:uppercase;color:var(--gold);font-weight:300;font-family:var(--sans);margin-bottom:5rem;}
+.qtext{font-family:var(--display);font-style:italic;font-size:clamp(1.9rem,4.2vw,4.8rem);font-weight:300;line-height:1.35;color:var(--white);max-width:880px;margin:0 auto;letter-spacing:.01em;}
+.qtext em{color:var(--gold);}
+.qattr{margin-top:4.5rem;display:flex;align-items:center;justify-content:center;gap:1.8rem;}
+.qattr .qline{width:38px;height:1px;background:rgba(212,175,55,.2);}
+.qattr span{font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gray);font-family:var(--sans);font-weight:300;}
+.qdeco{position:absolute;bottom:4rem;right:8vw;width:56px;height:56px;border:1px solid rgba(212,175,55,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(212,175,55,.25);font-size:1.1rem;}
+
+/* ── §4 MENU ── */
+.menu-sec{padding:10vh 0 16vh;position:relative;}
+.menu-hdr{padding:0 8vw 5.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;}
+.menu-htitle{font-family:var(--serif);font-size:clamp(2.8rem,5.2vw,5.5rem);font-weight:700;line-height:.95;color:var(--white);}
+.menu-htitle em{display:block;font-style:italic;color:var(--gold);}
+.menu-hnote{font-size:.62rem;letter-spacing:.26em;color:rgba(245,240,232,.3);text-transform:uppercase;font-weight:300;text-align:right;line-height:2.2;}
+.menu-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto;gap:3px;padding-left:8vw;}
+.mi{position:relative;overflow:hidden;cursor:none;}
+.mi img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform .85s cubic-bezier(.16,1,.3,1);}
+.mi:hover img{transform:scale(1.14);}
+.mi::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(3,3,3,.9) 0%,rgba(3,3,3,.05) 55%);transition:opacity .4s;}
+.mi-info{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:2rem;}
+.mi-no{font-size:.46rem;letter-spacing:.45em;color:var(--gold);font-family:var(--sans);font-weight:300;margin-bottom:.7rem;}
+.mi-name{font-family:var(--serif);font-weight:700;color:var(--white);line-height:1.1;}
+.mi-desc{font-size:.68rem;color:rgba(245,240,232,.48);font-weight:300;line-height:1.65;margin-top:.5rem;}
+.mi-price{font-family:var(--display);font-style:italic;color:var(--gold);margin-top:.9rem;}
+/* big item */
+.mi-a{grid-column:1;grid-row:1/3;height:76vh;min-height:520px;}
+.mi-a .mi-info{padding:3rem;}
+.mi-a .mi-name{font-size:2.1rem;margin-bottom:.6rem;}
+.mi-a .mi-price{font-size:1.4rem;}
+/* small items */
+.mi-b{grid-column:2;grid-row:1;height:37vh;min-height:230px;}
+.mi-c{grid-column:3;grid-row:1;height:37vh;margin-right:8vw;}
+.mi-d{grid-column:2;grid-row:2;height:38vh;}
+.mi-e{grid-column:3;grid-row:2;margin-right:8vw;}
+.mi-b .mi-name,.mi-c .mi-name,.mi-d .mi-name,.mi-e .mi-name{font-size:1.05rem;}
+.mi-b .mi-price,.mi-c .mi-price,.mi-d .mi-price,.mi-e .mi-price{font-size:.95rem;margin-top:.4rem;}
+.mi-b .mi-desc,.mi-c .mi-desc,.mi-d .mi-desc,.mi-e .mi-desc{display:none;}
+
+/* ── §5 EXPERIENCE FLOW ── */
+.exp-sec{padding:16vh 0;overflow:hidden;}
+.exp-hdr{padding:0 8vw 7rem;display:flex;align-items:flex-end;gap:5rem;}
+.exp-title{font-family:var(--serif);font-size:clamp(2.6rem,4.2vw,4.2rem);font-weight:700;color:var(--white);flex-shrink:0;}
+.exp-title em{font-style:italic;color:var(--gold);display:block;}
+.exp-caption{font-size:.73rem;line-height:2.1;color:rgba(245,240,232,.38);font-weight:300;max-width:340px;padding-bottom:.3rem;}
+.exp-flow{display:grid;grid-template-columns:repeat(4,1fr);padding:0 8vw;gap:0;border-top:1px solid rgba(212,175,55,.12);}
+.exp-step{padding:3.5rem 2.5rem 3.5rem 0;position:relative;}
+.exp-step:first-child{border-top:1px solid var(--gold-dim);margin-top:-1px;}
+.step-n{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--serif);font-size:5.5rem;font-weight:900;color:rgba(212,175,55,.06);line-height:1;}
+.step-dot{width:9px;height:9px;border:1px solid rgba(212,175,55,.5);border-radius:50%;margin-bottom:2.2rem;position:relative;}
+.step-dot::after{content:'';position:absolute;inset:2px;background:var(--gold);border-radius:50%;opacity:0;}
+.exp-step:first-child .step-dot{border-color:var(--gold);}
+.exp-step:first-child .step-dot::after{opacity:1;}
+.step-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:1.1rem;}
+.step-body{font-size:.7rem;line-height:2;color:rgba(245,240,232,.4);font-weight:300;}
+
+/* ── §6 TRUST ── */
+.trust-sec{padding:12vh 8vw;border-top:1px solid rgba(212,175,55,.08);border-bottom:1px solid rgba(212,175,55,.08);position:relative;overflow:hidden;}
+.trust-sec::before{content:'NOIR';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:18vw;font-weight:900;color:rgba(255,255,255,.011);pointer-events:none;white-space:nowrap;}
+.trust-grid{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr 1px 1fr;align-items:center;}
+.trust-div{background:rgba(212,175,55,.14);height:70px;align-self:center;}
+.trust-item{padding:3rem 4rem;text-align:center;}
+.trust-num{font-family:var(--serif);font-size:clamp(3.8rem,6.5vw,7.5rem);font-weight:900;color:var(--gold);line-height:.88;letter-spacing:-.03em;}
+.trust-suf{font-family:var(--display);font-style:italic;font-size:2rem;color:rgba(212,175,55,.45);}
+.trust-lbl{margin-top:1.2rem;font-size:.52rem;letter-spacing:.48em;text-transform:uppercase;color:rgba(245,240,232,.28);font-family:var(--sans);font-weight:300;}
+
+/* ── §7 INGREDIENTS ── */
+.ing-sec{display:grid;grid-template-columns:1fr 1fr;min-height:85vh;overflow:hidden;}
+.ing-media{position:relative;overflow:hidden;}
+.ing-media img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.04);transition:transform 1.2s ease;}
+.ing-media:hover img{transform:scale(1.09);}
+.ing-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(3,3,3,.06) 0%,rgba(3,3,3,.55) 100%);}
+.ing-content{padding:10vh 7vw 10vh 5vw;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,rgba(10,8,6,1),rgba(3,3,3,1));}
+.ing-heading{font-family:var(--serif);font-size:clamp(2.2rem,3.8vw,3.5rem);font-weight:700;line-height:1.1;color:var(--white);margin-bottom:4rem;}
+.ing-heading em{font-style:italic;color:var(--gold);}
+.ing-items{display:flex;flex-direction:column;}
+.ing-item{padding:2.2rem 0;border-bottom:1px solid rgba(212,175,55,.07);display:flex;align-items:flex-start;gap:2rem;}
+.ing-item:last-child{border-bottom:none;}
+.ing-icon{width:38px;height:38px;border:1px solid var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.75rem;color:rgba(212,175,55,.7);margin-top:.15rem;}
+.ing-item-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.5rem;}
+.ing-item-body{font-size:.7rem;line-height:1.95;color:rgba(245,240,232,.4);font-weight:300;}
+
+/* ── §8 INTERIOR ── */
+.int-sec{padding:16vh 8vw;}
+.int-outer{position:relative;max-width:980px;margin:0 auto;}
+.int-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem;}
+.int-title{font-family:var(--serif);font-size:clamp(2.6rem,4.2vw,4.8rem);font-weight:700;line-height:1.05;color:var(--white);}
+.int-title em{font-style:italic;color:var(--gold);}
+.int-note{font-size:.62rem;letter-spacing:.28em;color:rgba(245,240,232,.3);text-transform:uppercase;font-weight:300;text-align:right;line-height:2.1;}
+.int-frame{position:relative;padding:14px;border:1px solid rgba(212,175,55,.18);}
+.int-frame::before{content:'';position:absolute;top:7px;left:7px;right:7px;bottom:7px;border:1px solid rgba(212,175,55,.07);pointer-events:none;z-index:3;}
+.int-corner{position:absolute;width:18px;height:18px;border-color:var(--gold);border-style:solid;z-index:4;}
+.int-corner.tl{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.int-corner.tr{top:-1px;right:-1px;border-width:2px 2px 0 0;}
+.int-corner.bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px;}
+.int-corner.br{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+.int-img{overflow:hidden;height:52vh;min-height:320px;}
+.int-img img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transform:scale(1.04);transition:transform .8s ease;}
+.int-img:hover img{transform:scale(1.09);}
+.int-caption{position:absolute;bottom:-2rem;right:0;font-family:var(--display);font-style:italic;font-size:.82rem;color:rgba(212,175,55,.32);letter-spacing:.1em;}
+.int-side{position:absolute;left:-2.8rem;top:50%;transform:translateY(-50%) rotate(-90deg);font-size:.44rem;letter-spacing:.65em;text-transform:uppercase;color:rgba(212,175,55,.15);font-weight:300;white-space:nowrap;pointer-events:none;}
+
+/* ── §9 GALLERY ── */
+.gal-sec{padding:10vh 0 14vh;}
+.gal-hdr{padding:0 8vw 5rem;}
+.gal-title{font-family:var(--serif);font-size:clamp(2.4rem,3.8vw,4rem);font-weight:700;color:var(--white);}
+.gal-title em{font-style:italic;color:var(--gold);display:block;}
+.gal-grid{display:grid;grid-template-columns:1.5fr 1fr 1.5fr 1fr 1fr;grid-template-rows:34vh 34vh;gap:4px;padding:0 4vw;}
+.gi{overflow:hidden;position:relative;}
+.gi img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.07);transition:transform .9s cubic-bezier(.16,1,.3,1),filter .5s;}
+.gi:hover img{transform:scale(1.14);}
+.gi::after{content:'';position:absolute;inset:0;background:rgba(3,3,3,.22);transition:opacity .4s;}
+.gi:hover::after{opacity:0;}
+.g1{grid-column:1/2;grid-row:1/3;}
+.g2{grid-column:2/3;grid-row:1/2;}
+.g3{grid-column:3/4;grid-row:1/2;}
+.g4{grid-column:4/6;grid-row:1/2;}
+.g5{grid-column:2/4;grid-row:2/3;}
+.g6{grid-column:4/5;grid-row:2/3;}
+.g7{grid-column:5/6;grid-row:2/3;}
+
+/* ── §10 CTA ── */
+.cta-sec{padding:22vh 8vw 18vh;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;}
+.cta-sec::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:520px;height:520px;background:radial-gradient(circle,rgba(212,175,55,.05) 0%,transparent 70%);pointer-events:none;}
+.cta-pre{font-size:.52rem;letter-spacing:.62em;text-transform:uppercase;color:var(--gold);font-weight:300;margin-bottom:3.5rem;}
+.cta-title{font-family:var(--serif);font-size:clamp(3.8rem,7.5vw,9rem);font-weight:900;line-height:.88;color:var(--white);margin-bottom:1rem;}
+.cta-title em{font-style:italic;display:block;color:var(--gold);}
+.cta-sub{font-size:.72rem;line-height:2.1;color:rgba(245,240,232,.32);font-weight:300;max-width:380px;margin:0 auto 5rem;letter-spacing:.04em;}
+.cta-btn{display:inline-block;font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,175,55,.55);padding:1.25rem 4.5rem;text-decoration:none;font-weight:300;font-family:var(--sans);transition:all .6s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;}
+.cta-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);transition:left .55s cubic-bezier(.16,1,.3,1);z-index:-1;}
+.cta-btn:hover{color:var(--black);}
+.cta-btn:hover::before{left:0;}
+.cta-addr{margin-top:6rem;font-size:.52rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(245,240,232,.18);font-weight:300;line-height:2.2;}
+.cta-addr span{color:rgba(212,175,55,.35);margin:0 .9rem;}
+
+/* ── FOOTER ── */
+footer{padding:3.5rem 8vw;border-top:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;}
+.ft-logo{font-family:var(--serif);font-size:.85rem;letter-spacing:.42em;font-weight:400;color:rgba(245,240,232,.18);text-transform:uppercase;}
+.ft-copy{font-size:.5rem;letter-spacing:.2em;color:rgba(245,240,232,.12);font-weight:300;}
+.ft-links{display:flex;gap:2rem;}
+.ft-links a{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(212,175,55,.26);text-decoration:none;font-weight:300;transition:color .3s;}
+.ft-links a:hover{color:var(--gold);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:rgba(212,175,55,.25);}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Noir <span>Table</span></div>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <a href="#reserve" class="nav-cta">Reserve</a>
+</nav>
+
+<!-- §1 HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img id="heroImg"
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=90"
+      alt="Fine dining signature dish">
+  </div>
+  <div class="hero-content reveal">
+    <p class="hero-eyebrow">Est. 2019 &nbsp;·&nbsp; South Jakarta</p>
+    <h1 class="hero-title">
+      Where Taste
+      <em>Becomes</em>
+      Memory.
+    </h1>
+    <div class="hero-divrow">
+      <div class="hline"></div>
+      <p class="hero-sub">Modern Culinary Experience<br>Fine Dining &nbsp;·&nbsp; Tasting Menu &nbsp;·&nbsp; Private Events</p>
+    </div>
+    <div class="hero-actions">
+      <a href="#reserve" class="hero-btn">Reserve a Table</a>
+      <span class="hero-scroll">Scroll to explore</span>
+    </div>
+  </div>
+  <div class="hero-aside reveal" style="transition-delay:.35s;">
+    <p>A table is not merely a place.<br>It is a ritual. An invitation<br>to be fully present.</p>
+  </div>
+  <span class="hero-rotated">6.2088°S &nbsp; 106.8456°E &nbsp;·&nbsp; Level 52 &nbsp;·&nbsp; SCBD Jakarta</span>
+  <div class="hero-badge reveal" style="transition-delay:.6s;">
+    <span>Fine</span>
+    <span>Dining</span>
+  </div>
+</section>
+
+<!-- §2 BRAND STORY -->
+<section class="brand-story" id="story">
+  <div class="bs-left">
+    <p class="sec-label reveal">Our Story</p>
+    <h2 class="bs-heading reveal" style="transition-delay:.1s;">Cuisine as<br><em>Philosophy</em></h2>
+    <div class="bs-body reveal" style="transition-delay:.18s;">
+      <p>We do not merely serve food. We curate a sensory conversation between chef, ingredient, and guest. Every plate tells the story of a specific latitude, a particular season, a deliberate choice.</p>
+      <p>Noir Table was born from a singular obsession: to make every guest feel as though time has stopped. That this moment — this table — was crafted only for them.</p>
+      <p>Our kitchen is a laboratory of restraint. True luxury lies not in excess, but in precision. In the single note that defines the chord.</p>
+    </div>
+  </div>
+  <div class="bs-right rr">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85" alt="Restaurant atmosphere">
+    <div class="bs-caption">
+      <p>A kitchen is a theater.<br>Every dish, a performance.<br>Every guest, a witness.</p>
+    </div>
+  </div>
+</section>
+
+<!-- §3 QUOTE -->
+<section class="quote-sec">
+  <p class="qlabel reveal">The Noir Philosophy</p>
+  <blockquote class="qtext reveal" style="transition-delay:.15s;">
+    "To eat well is not a pleasure —<br>it is a form of <em>attention.</em><br>A way of being fully present in the world."
+  </blockquote>
+  <div class="qattr reveal" style="transition-delay:.28s;">
+    <div class="qline"></div>
+    <span>Chef Éric Marceau — Executive Chef & Co-Founder</span>
+    <div class="qline"></div>
+  </div>
+  <div class="qdeco">✦</div>
+</section>
+
+<!-- §4 MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-hdr">
+    <div class="reveal">
+      <p class="sec-label">Signature Menu</p>
+      <h2 class="menu-htitle">Seasonal<br><em>Selections</em></h2>
+    </div>
+    <p class="menu-hnote reveal" style="transition-delay:.2s;">
+      All prices per person<br>
+      Menu changes seasonally<br>
+      Dietary needs accommodated
+    </p>
+  </div>
+  <div class="menu-grid">
+    <div class="mi mi-a reveal">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=85" alt="Wagyu Noir">
+      <div class="mi-info">
+        <p class="mi-no">01</p>
+        <h3 class="mi-name">Wagyu Noir</h3>
+        <p class="mi-desc">A5 Wagyu with black truffle reduction, bone marrow foam, and seasonal micro-herbs. Minimal intervention. Maximal impact. Our most celebrated creation.</p>
+        <p class="mi-price">Rp 980.000</p>
+      </div>
+    </div>
+    <div class="mi mi-b reveal" style="transition-delay:.1s;">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=600&q=80" alt="Hamachi Crudo">
+      <div class="mi-info">
+        <p class="mi-no">02</p>
+        <h3 class="mi-name">Hamachi Crudo</h3>
+        <p class="mi-price">Rp 320.000</p>
+      </div>
+    </div>
+    <div class="mi mi-c reveal" style="transition-delay:.15s;">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Heritage Lamb">
+      <div class="mi-info">
+        <p class="mi-no">03</p>
+        <h3 class="mi-name">Heritage Lamb</h3>
+        <p class="mi-price">Rp 480.000</p>
+      </div>
+    </div>
+    <div class="mi mi-d reveal" style="transition-delay:.2s;">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" alt="Noir Parfait">
+      <div class="mi-info">
+        <p class="mi-no">04</p>
+        <h3 class="mi-name">Noir Parfait</h3>
+        <p class="mi-price">Rp 185.000</p>
+      </div>
+    </div>
+    <div class="mi mi-e reveal" style="transition-delay:.25s;">
+      <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80" alt="Smoke & Rye">
+      <div class="mi-info">
+        <p class="mi-no">05</p>
+        <h3 class="mi-name">Smoke &amp; Rye</h3>
+        <p class="mi-price">Rp 165.000</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §5 EXPERIENCE FLOW -->
+<section class="exp-sec" id="experience">
+  <div class="exp-hdr">
+    <div class="reveal">
+      <p class="sec-label">The Ritual</p>
+      <h2 class="exp-title">An Evening<br><em>Unfolds</em></h2>
+    </div>
+    <p class="exp-caption reveal" style="transition-delay:.2s;">
+      Every detail of your visit has been choreographed — from first arrival to the last echo of flavor. Nothing here is accidental.
+    </p>
+  </div>
+  <div class="exp-flow">
+    <div class="exp-step reveal">
+      <span class="step-n">01</span>
+      <div class="step-dot"></div>
+      <h3 class="step-title">Arrival</h3>
+      <p class="step-body">You are greeted not with menus, but with a single amuse-bouche that sets the tone for the evening ahead. A preview of intent.</p>
+    </div>
+    <div class="exp-step reveal" style="transition-delay:.1s;">
+      <span class="step-n">02</span>
+      <div class="step-dot"></div>
+      <h3 class="step-title">The Table</h3>
+      <p class="step-body">Your table is yours for the night. No rush. No noise. Just candlelight, intention, and the quiet conversation of flavors.</p>
+    </div>
+    <div class="exp-step reveal" style="transition-delay:.2s;">
+      <span class="step-n">03</span>
+      <div class="step-dot"></div>
+      <h3 class="step-title">The Journey</h3>
+      <p class="step-body">Seven courses — each a shift in texture, temperature, and memory. Our tasting menu is not a meal. It is a manuscript.</p>
+    </div>
+    <div class="exp-step reveal" style="transition-delay:.3s;">
+      <span class="step-n">04</span>
+      <div class="step-dot"></div>
+      <h3 class="step-title">Memory</h3>
+      <p class="step-body">You leave not full, but transformed. Every guest carries something home — in the body's quiet archive of perfect evenings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- §6 TRUST SIGNALS -->
+<section class="trust-sec">
+  <div class="trust-grid">
+    <div class="trust-item reveal">
+      <div class="trust-num">4.9<span class="trust-suf">★</span></div>
+      <p class="trust-lbl">Average Rating</p>
+    </div>
+    <div class="trust-div"></div>
+    <div class="trust-item reveal" style="transition-delay:.1s;">
+      <div class="trust-num">12K<span class="trust-suf">+</span></div>
+      <p class="trust-lbl">Guests Served</p>
+    </div>
+    <div class="trust-div"></div>
+    <div class="trust-item reveal" style="transition-delay:.2s;">
+      <div class="trust-num">5<span class="trust-suf">yrs</span></div>
+      <p class="trust-lbl">Of Excellence</p>
+    </div>
+    <div class="trust-div"></div>
+    <div class="trust-item reveal" style="transition-delay:.3s;">
+      <div class="trust-num">3<span class="trust-suf">✦</span></div>
+      <p class="trust-lbl">Culinary Awards</p>
+    </div>
+  </div>
+</section>
+
+<!-- §7 INGREDIENTS -->
+<section class="ing-sec">
+  <div class="ing-media rl">
+    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85" alt="Premium ingredients">
+  </div>
+  <div class="ing-content">
+    <p class="sec-label reveal">Our Obsession</p>
+    <h2 class="ing-heading reveal" style="transition-delay:.1s;">The Ingredient<br><em>Is the Story</em></h2>
+    <div class="ing-items">
+      <div class="ing-item reveal" style="transition-delay:.15s;">
+        <div class="ing-icon">✦</div>
+        <div>
+          <h4 class="ing-item-title">Locally Sourced, Daily</h4>
+          <p class="ing-item-body">We partner with 12 farms within 100km of our kitchen. Every morning, produce arrives hours after harvest — still carrying the memory of soil and sunlight.</p>
+        </div>
+      </div>
+      <div class="ing-item reveal" style="transition-delay:.22s;">
+        <div class="ing-icon">✦</div>
+        <div>
+          <h4 class="ing-item-title">Imported Exclusives</h4>
+          <p class="ing-item-body">Select proteins and aged components are sourced directly from producers in Japan, France, and Spain. Relationships built over years. Flavors found nowhere else.</p>
+        </div>
+      </div>
+      <div class="ing-item reveal" style="transition-delay:.29s;">
+        <div class="ing-icon">✦</div>
+        <div>
+          <h4 class="ing-item-title">Zero Compromise</h4>
+          <p class="ing-item-body">If an ingredient does not meet our standard on a given day, the dish is not served. We would rather serve fewer courses with integrity than more without it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- §8 INTERIOR -->
+<section class="int-sec">
+  <div class="int-outer">
+    <div class="int-hdr">
+      <div class="reveal">
+        <p class="sec-label">The Space</p>
+        <h2 class="int-title">Designed for<br><em>Intimacy</em></h2>
+      </div>
+      <p class="int-note reveal" style="transition-delay:.18s;">
+        Capacity: 28 Guests Only<br>
+        Private Dining Available<br>
+        SCBD · South Jakarta · Level 52
+      </p>
+    </div>
+    <div class="int-frame reveal" style="transition-delay:.12s;">
+      <div class="int-corner tl"></div>
+      <div class="int-corner tr"></div>
+      <div class="int-corner bl"></div>
+      <div class="int-corner br"></div>
+      <div class="int-img">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Noir Table dining room">
+      </div>
+      <p class="int-caption">The Dining Room — Noir Table, Level 52</p>
+    </div>
+    <span class="int-side">Atmosphere · Intimacy · Refinement · Silence</span>
+  </div>
+</section>
+
+<!-- §9 GALLERY -->
+<section class="gal-sec" id="gallery">
+  <div class="gal-hdr">
+    <p class="sec-label reveal">Captured Moments</p>
+    <h2 class="gal-title reveal" style="transition-delay:.12s;">Visual<br><em>Memoir</em></h2>
+  </div>
+  <div class="gal-grid">
+    <div class="gi g1 reveal"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt=""></div>
+    <div class="gi g2 reveal" style="transition-delay:.1s;"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=600&q=80" alt=""></div>
+    <div class="gi g3 reveal" style="transition-delay:.15s;"><img src="https://images.unsplash.com/photo-1532980400857-e8d9d275d858?auto=format&fit=crop&w=700&q=80" alt=""></div>
+    <div class="gi g4 reveal" style="transition-delay:.2s;"><img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=700&q=80" alt=""></div>
+    <div class="gi g5 reveal" style="transition-delay:.07s;"><img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=700&q=80" alt=""></div>
+    <div class="gi g6 reveal" style="transition-delay:.22s;"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80" alt=""></div>
+    <div class="gi g7 reveal" style="transition-delay:.27s;"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt=""></div>
+  </div>
+</section>
+
+<!-- §10 CTA -->
+<section class="cta-sec" id="reserve">
+  <p class="cta-pre reveal">The Table Awaits</p>
+  <h2 class="cta-title reveal" style="transition-delay:.12s;">
+    Reserve Your
+    <em>Evening</em>
+  </h2>
+  <p class="cta-sub reveal" style="transition-delay:.22s;">
+    We accept a limited number of reservations each evening. Secure your table and allow us to craft a night that will not be forgotten.
+  </p>
+  <a href="tel:+622150000000" class="cta-btn reveal" style="transition-delay:.32s;">Book the Experience</a>
+  <p class="cta-addr reveal" style="transition-delay:.42s;">
+    Jl. Jend. Sudirman Kav 52–53
+    <span>·</span>
+    SCBD, South Jakarta
+    <span>·</span>
+    +62 21 5000 0000
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="ft-logo">Noir Table</p>
+  <p class="ft-copy">© 2024 Noir Table. All rights reserved.</p>
+  <div class="ft-links">
+    <a href="#">Instagram</a>
+    <a href="#">Reservations</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ── CURSOR ── */
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    cur.style.left=mx+'px'; cur.style.top=my+'px';
+  });
+  (function rafRing(){
+    rx+=(mx-rx)*.11; ry+=(my-ry)*.11;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(rafRing);
+  })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+
+  /* ── NAV SCROLL ── */
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>70),{passive:true});
+
+  /* ── SCROLL REVEAL ── */
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:.08,rootMargin:'0px 0px -55px 0px'});
+  document.querySelectorAll('.reveal,.rl,.rr').forEach(el=>obs.observe(el));
+
+  /* ── PARALLAX HERO ── */
+  const heroImg=document.getElementById('heroImg');
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        const s=window.scrollY;
+        if(s<window.innerHeight*1.2)
+          heroImg.style.transform=`scale(1.06) translateY(${s*.28}px)`;
+        ticking=false;
+      });
+      ticking=true;
+    }
+  },{passive:true});
+
+  /* ── HERO LOAD ── */
+  window.addEventListener('load',()=>{
+    document.querySelector('.hero-content').classList.add('in');
+    document.querySelector('.hero-aside').classList.add('in');
+  });
+})();
+</script>
+</body>
+</html>
