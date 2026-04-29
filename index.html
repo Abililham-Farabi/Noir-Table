@@ -17,7 +17,7 @@
 }
 html{scroll-behavior:smooth;cursor:none;}
 body{background:var(--black);color:var(--white);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-img{display:block;}
+img{display:block;max-width:100%;}
 a{cursor:none;}
 
 /* ── CURSOR ── */
@@ -242,6 +242,84 @@ footer{padding:3.5rem 8vw;border-top:1px solid rgba(255,255,255,.04);display:fle
 ::-webkit-scrollbar-track{background:var(--black);}
 ::-webkit-scrollbar-thumb{background:rgba(212,175,55,.25);}
 ::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE DESIGN (MOBILE & TABLET)
+════════════════════════════════════════ */
+@media (max-width: 900px) {
+  /* Typography & Adjustments */
+  .sec-label { margin-bottom: 1.5rem; }
+  
+  /* Nav */
+  .nav-links { display: none; } /* Hide links on mobile for clean look */
+  nav { padding: 1.5rem 5vw; }
+  
+  /* Hero */
+  .hero-content { left: 5vw; right: 5vw; bottom: 12vh; text-align: left; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .hero-aside, .hero-rotated, .hero-badge { display: none; }
+  
+  /* Brand Story */
+  .brand-story { grid-template-columns: 1fr; }
+  .bs-left { padding: 8vh 5vw; }
+  .bs-left::after { display: none; }
+  .bs-right { min-height: 45vh; }
+  
+  /* Menu */
+  .menu-hdr { flex-direction: column; align-items: flex-start; padding: 0 5vw 3rem; }
+  .menu-hnote { text-align: left; margin-top: 1rem; }
+  .menu-grid { grid-template-columns: 1fr; padding: 0 5vw; gap: 1rem; }
+  .mi-a, .mi-b, .mi-c, .mi-d, .mi-e { 
+    grid-column: 1 / -1; 
+    grid-row: auto; 
+    height: 45vh; 
+    min-height: 300px;
+    margin-right: 0; 
+  }
+  .mi-b .mi-desc, .mi-c .mi-desc, .mi-d .mi-desc, .mi-e .mi-desc { display: block; }
+
+  /* Experience Flow */
+  .exp-hdr { flex-direction: column; gap: 1.5rem; align-items: flex-start; padding: 0 5vw 3rem; }
+  .exp-flow { grid-template-columns: 1fr; gap: 1.5rem; padding: 0 5vw; border-top: none; }
+  .exp-step { border-top: none !important; border-bottom: 1px solid rgba(212,175,55,.12); padding: 2rem 0; }
+  .exp-step:last-child { border-bottom: none; }
+
+  /* Trust Signals */
+  .trust-sec { padding: 8vh 5vw; }
+  .trust-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .trust-div { display: none; }
+  .trust-item { padding: 1rem; }
+  
+  /* Ingredients */
+  .ing-sec { grid-template-columns: 1fr; }
+  .ing-media { min-height: 40vh; grid-row: 1; }
+  .ing-content { padding: 8vh 5vw; }
+
+  /* Interior */
+  .int-sec { padding: 10vh 5vw; }
+  .int-hdr { flex-direction: column; align-items: flex-start; }
+  .int-note { text-align: left; }
+  .int-img { height: 40vh; }
+  .int-side { display: none; }
+  .int-caption { right: auto; left: 0; bottom: -2.5rem; }
+
+  /* Gallery */
+  .gal-hdr { padding: 0 5vw 3rem; }
+  .gal-grid { grid-template-columns: 1fr 1fr; padding: 0 2vw; gap: 4px; }
+  .g1, .g2, .g3, .g4, .g5, .g6, .g7 { grid-column: auto; grid-row: auto; height: 25vh; }
+  .g4, .g5 { grid-column: 1 / -1; } /* Make some images full width for visual rhythm */
+
+  /* Footer */
+  footer { flex-direction: column; gap: 2rem; text-align: center; }
+  .ft-links { flex-wrap: wrap; justify-content: center; }
+}
+
+/* ── REMOVE CUSTOM CURSOR ON TOUCH DEVICES ── */
+@media (hover: none) and (pointer: coarse) {
+  .cursor, .cursor-ring { display: none !important; }
+  * { cursor: auto !important; }
+  html, a { cursor: auto !important; }
+}
 </style>
 </head>
 <body>
@@ -356,6 +434,7 @@ footer{padding:3.5rem 8vw;border-top:1px solid rgba(255,255,255,.04);display:fle
       <div class="mi-info">
         <p class="mi-no">02</p>
         <h3 class="mi-name">Hamachi Crudo</h3>
+        <p class="mi-desc">Freshly sliced hamachi with yuzu kosho and micro cilantro.</p>
         <p class="mi-price">Rp 320.000</p>
       </div>
     </div>
@@ -364,6 +443,7 @@ footer{padding:3.5rem 8vw;border-top:1px solid rgba(255,255,255,.04);display:fle
       <div class="mi-info">
         <p class="mi-no">03</p>
         <h3 class="mi-name">Heritage Lamb</h3>
+        <p class="mi-desc">Slow-roasted heritage lamb with seasonal root vegetables.</p>
         <p class="mi-price">Rp 480.000</p>
       </div>
     </div>
@@ -372,6 +452,7 @@ footer{padding:3.5rem 8vw;border-top:1px solid rgba(255,255,255,.04);display:fle
       <div class="mi-info">
         <p class="mi-no">04</p>
         <h3 class="mi-name">Noir Parfait</h3>
+        <p class="mi-desc">Dark chocolate parfait with gold leaf and raspberry dust.</p>
         <p class="mi-price">Rp 185.000</p>
       </div>
     </div>
@@ -380,6 +461,7 @@ footer{padding:3.5rem 8vw;border-top:1px solid rgba(255,255,255,.04);display:fle
       <div class="mi-info">
         <p class="mi-no">05</p>
         <h3 class="mi-name">Smoke &amp; Rye</h3>
+        <p class="mi-desc">Smoked rye whiskey cocktail with burnt orange peel.</p>
         <p class="mi-price">Rp 165.000</p>
       </div>
     </div>
